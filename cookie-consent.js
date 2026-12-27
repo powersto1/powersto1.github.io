@@ -2,6 +2,9 @@
   var STORAGE_KEY = 'cookie_consent_v1';
   var METRIKA_ID = 115996132;
   var BANNER_ID = 'cookie-consent-banner';
+  var HTML = document.documentElement;
+  var bannerObserver = null;
+  var resizeHandler = null;
 
   function getStored() {
     try { return localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
@@ -40,9 +43,41 @@
     }
   }
 
+  function updateBannerHeight() {
+    var b = document.getElementById(BANNER_ID);
+    if (!b) {
+      HTML.style.removeProperty('--cookie-banner-height');
+      return;
+    }
+    var h = Math.ceil(b.getBoundingClientRect().height || b.offsetHeight || 0);
+    HTML.style.setProperty('--cookie-banner-height', h + 'px');
+  }
+
+  function setBannerOpen(open) {
+    if (open) {
+      HTML.classList.add('cookie-consent-open');
+      requestAnimationFrame(updateBannerHeight);
+      setTimeout(updateBannerHeight, 60);
+      setTimeout(updateBannerHeight, 250);
+      setTimeout(updateBannerHeight, 800);
+    } else {
+      HTML.classList.remove('cookie-consent-open');
+      HTML.style.removeProperty('--cookie-banner-height');
+    }
+  }
+
   function removeBanner() {
+    if (bannerObserver) {
+      bannerObserver.disconnect();
+      bannerObserver = null;
+    }
+    if (resizeHandler) {
+      window.removeEventListener('resize', resizeHandler);
+      resizeHandler = null;
+    }
     var b = document.getElementById(BANNER_ID);
     if (b && b.parentNode) b.parentNode.removeChild(b);
+    setBannerOpen(false);
   }
 
   function showBanner() {
@@ -121,7 +156,6 @@
       setStored('declined');
       removeBanner();
       if (window.__ymLoaded) {
-        // Если Метрика уже была загружена ранее — перезагрузим без неё
         location.reload();
       }
     });
@@ -139,6 +173,15 @@
     wrap.appendChild(inner);
 
     document.body.appendChild(wrap);
+    setBannerOpen(true);
+
+    resizeHandler = function () { updateBannerHeight(); };
+    window.addEventListener('resize', resizeHandler);
+
+    if ('ResizeObserver' in window) {
+      bannerObserver = new ResizeObserver(function () { updateBannerHeight(); });
+      bannerObserver.observe(wrap);
+    }
   }
 
   function addFooterSettingsLink() {
@@ -155,14 +198,12 @@
       e.preventDefault();
       try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
       if (window.__ymLoaded) {
-        // Перезагрузим страницу, чтобы Метрика не работала без нового согласия
         location.reload();
       } else {
         showBanner();
       }
     });
 
-    // Ищем блок со ссылками на политику в подвале
     var privacyLink = footer.querySelector('a[href*="/privacy"]');
     if (privacyLink && privacyLink.parentNode) {
       privacyLink.parentNode.appendChild(link);
@@ -176,7 +217,6 @@
     if (stored === 'accepted') {
       loadMetrika();
     } else if (!stored) {
-      // Небольшая задержка, чтобы не конфликтовать с гидратацией Next.js
       setTimeout(showBanner, 350);
     }
     setTimeout(addFooterSettingsLink, 500);
@@ -188,12 +228,14 @@
     init();
   }
   window.addEventListener('load', function () {
-    // Страховка от перерисовки React
     setTimeout(function () {
-      if (!document.getElementById('cookie-consent-banner') && !getStored()) {
+      if (!document.getElementById(BANNER_ID) && !getStored()) {
         showBanner();
       }
       addFooterSettingsLink();
+      if (document.getElementById(BANNER_ID)) {
+        updateBannerHeight();
+      }
     }, 600);
   });
 })();
