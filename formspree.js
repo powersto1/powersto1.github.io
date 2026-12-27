@@ -1,7 +1,7 @@
 (function () {
   var ENDPOINT = "https://formspree.io/f/mqpbwozr";
-  var sending = false;
-  var toast;
+  var METRIKA_ID = 115996132;
+  var sending = false, toast;
 
   function showToast(msg, ok) {
     if (!toast || !document.body.contains(toast)) {
@@ -18,17 +18,15 @@
     clearTimeout(toast._t);
     if (ok) toast._t = setTimeout(function () { toast.style.opacity = '0'; }, 5000);
   }
-
+  function reachGoal(name) {
+    try { if (typeof ym === 'function') ym(METRIKA_ID, 'reachGoal', name); } catch (e) {}
+  }
   function setReactValue(el, val) {
     if (!el) return;
-    var proto = el.tagName === 'TEXTAREA'
-      ? window.HTMLTextAreaElement.prototype
-      : window.HTMLInputElement.prototype;
-    var setter = Object.getOwnPropertyDescriptor(proto, 'value').set;
-    setter.call(el, val);
+    var proto = el.tagName === 'TEXTAREA' ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
+    Object.getOwnPropertyDescriptor(proto, 'value').set.call(el, val);
     el.dispatchEvent(new Event('input', { bubbles: true }));
   }
-
   function getEls() {
     var form = document.querySelector('#contacts form');
     if (!form) return null;
@@ -41,24 +39,19 @@
       btn: form.querySelector('button[type="submit"]')
     };
   }
-
   function validate(els) {
     if (!els || !els.name || !els.phone) return 'Форма не найдена';
     if (els.name.value.trim().length < 2) return 'Укажите ваше имя';
-    var digits = els.phone.value.replace(/\D/g, '');
-    if (digits.length < 10) return 'Укажите корректный телефон';
+    if (els.phone.value.replace(/\D/g, '').length < 10) return 'Укажите корректный телефон';
     if (!els.consent || !els.consent.checked) return 'Поставьте галочку согласия на обработку данных';
     return '';
   }
-
   function send(els) {
     var err = validate(els);
     if (err) { showToast(err, false); return; }
     if (sending) return;
     sending = true;
-
     if (els.btn) els.btn.textContent = 'Отправляем...';
-
     var fd = new FormData();
     fd.append('name', els.name.value.trim());
     fd.append('phone', els.phone.value.trim());
@@ -66,40 +59,35 @@
     fd.append('consent', els.consent && els.consent.checked ? 'Да' : 'Нет');
     fd.append('_subject', 'Заявка с сайта advocat34.ru');
     fd.append('_gotcha', '');
-
-    fetch(ENDPOINT, {
-      method: 'POST',
-      body: fd,
-      headers: { 'Accept': 'application/json' }
-    })
-    .then(function (r) {
-      if (r.ok) {
-        showToast('Спасибо! Заявка отправлена — адвокат перезвонит вам в ближайшее время.', true);
-        try {
-          setReactValue(els.name, '');
-          setReactValue(els.phone, '+7');
-          if (els.message) setReactValue(els.message, '');
-          if (els.consent) {
-            els.consent.checked = false;
-            els.consent.dispatchEvent(new Event('change', { bubbles: true }));
-          }
-        } catch (e) {}
-      } else {
-        return r.json().catch(function () { return {}; }).then(function (data) {
-          var m = data && data.errors && data.errors[0] && data.errors[0].message;
-          throw new Error(m || ('HTTP ' + r.status));
-        });
-      }
-    })
-    .catch(function (e) {
-      showToast('Не удалось отправить заявку (' + e.message + '). Позвоните: +7-995-587-00-00', false);
-    })
-    .finally(function () {
-      sending = false;
-      if (els.btn) els.btn.textContent = 'Жду звонка адвоката';
-    });
+    fetch(ENDPOINT, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } })
+      .then(function (r) {
+        if (r.ok) {
+          showToast('Спасибо! Заявка отправлена — адвокат перезвонит вам в ближайшее время.', true);
+          reachGoal('FORM_SUBMIT');
+          try {
+            setReactValue(els.name, '');
+            setReactValue(els.phone, '+7');
+            if (els.message) setReactValue(els.message, '');
+            if (els.consent) {
+              els.consent.checked = false;
+              els.consent.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+          } catch (e) {}
+        } else {
+          return r.json().catch(function () { return {}; }).then(function (data) {
+            var m = data && data.errors && data.errors[0] && data.errors[0].message;
+            throw new Error(m || ('HTTP ' + r.status));
+          });
+        }
+      })
+      .catch(function (e) {
+        showToast('Не удалось отправить заявку (' + e.message + '). Позвоните: +7-995-587-00-00', false);
+      })
+      .finally(function () {
+        sending = false;
+        if (els.btn) els.btn.textContent = 'Жду звонка адвоката';
+      });
   }
-
   document.addEventListener('click', function (e) {
     var els = getEls();
     if (!els || !els.form || !els.btn) return;
@@ -109,7 +97,6 @@
       send(els);
     }
   }, true);
-
   document.addEventListener('submit', function (e) {
     var els = getEls();
     if (els && e.target === els.form) {
@@ -118,7 +105,6 @@
       send(els);
     }
   }, true);
-
   function enableBtn() {
     var els = getEls();
     if (els && els.btn) {
