@@ -1,0 +1,275 @@
+[33mcommit 8a081eccc2b99bb6652a91da1cb0292ee30e0184[m[33m ([m[1;36mHEAD -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sun Dec 27 20:10:44 2026 +0300
+
+    Update index.html
+
+[33mcommit 1aeffd2faa317f7a5f26aa46a46c65595777de25[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sun Dec 27 20:06:23 2026 +0300
+
+    Update index.html
+
+[33mcommit b3db9afea1a07eb37f40558f1c62acd67154bfae[m
+Merge: d9d4c41 09e5e27
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 19:54:54 2026 +0300
+
+    Merge branch 'main' of github.com:powersto1/powersto1.github.io
+
+[33mcommit d9d4c41380026ca692e355501f6ae8e5d1b74053[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 19:54:50 2026 +0300
+
+    Add compliant cookie consent banner; load Metrika only after accept; update privacy policy
+
+[33mcommit 09e5e2785dc2cec484ffe0a398b6660def33b9f6[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sun Dec 27 19:50:18 2026 +0300
+
+    Update index.txt
+
+[33mcommit dfa8f9e2271140f229f0a9dcbe5e1ad7156ce9ec[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sun Dec 27 19:43:52 2026 +0300
+
+    Rename book-bg.jpg to books-bg.jpg
+
+[33mcommit fa9b3a0617045679f82fbf682f4983758db43128[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sun Dec 27 19:43:29 2026 +0300
+
+    Delete images/books-bg.jpg
+
+[33mcommit 087cec604e615828f775ecc76bc68b98391ccee6[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 19:39:43 2026 +0300
+
+    Restore books-bg.jpg in About section; remove duplicate portrait.jpg
+
+[33mcommit deb7cb5426565e47ed6e49f41885c7e61a44d760[m
+Merge: e6653d2 c92acf2
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 19:35:39 2026 +0300
+
+    Merge remote (ours)
+
+[33mcommit e6653d2c1b7693f151ef37d4d21981a83ab9efb2[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 19:35:34 2026 +0300
+
+    Final: Metrika 115996132, goals, green call, portrait?v=2, About academy+GSU, SEO desc
+
+[33mcommit c92acf259ff9c054dfe72d2d5e18a913bb8297e2[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 17:39:23 2026 +0300
+
+    new photo
+
+[33mcommit d1ad9fb5a7771fbf63180f3e22a339808c79a49e[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 17:31:45 2026 +0300
+
+    del
+
+[33mcommit 97f3ba6332d106ba944a66bb9c09c8e7aab636d3[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 17:26:55 2026 +0300
+
+    Replace books-bg with portrait; remove backup
+
+[33mcommit 265a71f45cd88715886a04a458b21ce0750f1030[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 17:25:22 2026 +0300
+
+    my photo
+
+[33mcommit b0b25371e6efdb32a4fd142013a19b9f8d142393[m
+Merge: 1b648e8 33fb67d
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 17:08:10 2026 +0300
+
+    Merge branch 'main' of github.com:powersto1/powersto1.github.io
+    
+    # Conflicts:
+    #       index.html
+
+[33mcommit 1b648e8ea740b39021d632bf57573cb5aa6b5ad0[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 17:07:42 2026 +0300
+
+    Move Formspree handler to formspree.js
+
+[33mcommit 09f4ca4ab555c922b883ac766a47293dc4180dc7[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 17:05:14 2026 +0300
+
+    formspree
+
+[33mcommit 33fb67d49b08684a987dcc36974ea91f4a21d2fc[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 15:54:20 2026 +0300
+
+    google webmaster file
+
+[33mcommit b160cfaecc0aa8d15729e6d82aca5960a54ac081[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 15:46:45 2026 +0300
+
+    ya webmaster file
+
+[33mcommit 3493872b9f413293995dddc0f673b6af85084d50[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 15:44:33 2026 +0300
+
+    ya webmaster file
+
+[33mcommit 7f7ceae8f57f9fb89cdafe5219a0cc601507ca10[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 15:33:23 2026 +0300
+
+    robots
+
+[33mcommit b95485b1e2264e60aaf54c2039d71713b6e15bd3[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 15:17:25 2026 +0300
+
+    photo
+
+[33mcommit 9cc9098f2559ded17eeaa343df61a32568b3d5b8[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 14:54:10 2026 +0300
+
+    new
+
+[33mcommit 00e7fa6d2577a6110848277da934b5c3c5208699[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 14:52:58 2026 +0300
+
+    new
+
+[33mcommit 409524980f40e4dd58819e05fba3b094db4301d1[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 14:33:56 2026 +0300
+
+    new
+
+[33mcommit aa059baddcda78ca47dc8b7da7980f53aeef23d5[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sun Dec 27 13:31:36 2026 +0300
+
+    Create CNAME
+
+[33mcommit c3d09fde473d38c05f0b6cb02420d11ee4554b1a[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sun Dec 27 13:11:11 2026 +0300
+
+    Delete CNAME
+
+[33mcommit e4788826e61e7cb481efdec811312f0a91790b2f[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sun Dec 27 12:39:47 2026 +0300
+
+    Create CNAME
+
+[33mcommit 3e179f5884acc7bb77b2ba2b61c3bf5b512d0707[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sun Dec 27 12:29:47 2026 +0300
+
+    Delete CNAME
+
+[33mcommit a806c14dcf69d2f4f8ba4bd3989c4ae4dac08fb3[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sun Dec 27 08:25:29 2026 +0300
+
+    Create CNAME
+
+[33mcommit a6eb286e5ad1b0336a65a0f8f62e72c197890397[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sun Dec 27 08:21:07 2026 +0300
+
+    Delete CNAME
+
+[33mcommit 37d824d0ac3d5d0ca8a07c5903d45cf64ae8eeb1[m
+Author: chartrda <chartrda@mail.ru>
+Date:   Sun Dec 27 08:13:41 2026 +0300
+
+    new site
+
+[33mcommit b4281359e87b0671218a904d6aa719eb02584506[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sat Dec 26 21:11:56 2026 +0300
+
+    Create CNAME
+
+[33mcommit 223b45a0a0f2091f87b8c82c8e4523959214d3ec[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sat Dec 26 21:11:50 2026 +0300
+
+    Delete CNAME
+
+[33mcommit 81e3c02328101963f41f1bda360a11f8aa128eb7[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sat Dec 26 15:37:49 2026 +0300
+
+    Create CNAME
+
+[33mcommit 3099a0b78b3baddf1181a9032c7e77697e084e4c[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Sat Dec 26 15:29:43 2026 +0300
+
+    Delete CNAME
+
+[33mcommit 18194f276f0afe0359fb10de88f1727bf6c07b7b[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Mon Dec 21 21:31:55 2026 +0300
+
+    Create CNAME
+
+[33mcommit fc52299c807ebcd869126c3da567a304aef10b4d[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Mon Dec 21 21:31:43 2026 +0300
+
+    Delete CNAME
+
+[33mcommit 85a72bfcc1b00efcce0a79cb8a2ac4bd7c278905[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Mon Dec 21 21:12:42 2026 +0300
+
+    Create CNAME
+
+[33mcommit 6a8f13f219d0ed42dd393565f2a78602f8920caf[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Mon Dec 21 21:12:29 2026 +0300
+
+    Delete CNAME
+
+[33mcommit 91995e2240f56a0f42d4a34ec4f884da70f9c1a2[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Mon Dec 21 21:01:22 2026 +0300
+
+    Create CNAME
+
+[33mcommit 97b1c9c918ddf59f3a368f7a8d37c55838970592[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Mon Dec 21 20:59:16 2026 +0300
+
+    Add files via upload
+
+[33mcommit e897b851babafc6ccc1ee9f35d865084129aa861[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Mon Dec 21 20:58:22 2026 +0300
+
+    Delete styles.css
+
+[33mcommit 0e316587493c10a4cac23538132b9d73d1973089[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Mon Dec 21 20:57:49 2026 +0300
+
+    Add files via upload
+
+[33mcommit dd36771a53a1a8a2fb306d6398c80e8284131d52[m
+Author: powersto1 <134rus@gmail.com>
+Date:   Mon Dec 21 20:40:28 2026 +0300
+
+    Add files via upload
