@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://advocat34.ru/sitemap.xml
