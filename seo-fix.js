@@ -96,3 +96,51 @@
     setTimeout(function () { obs.disconnect(); }, 5000);
   } catch (e) {}
 })();
+
+(function () {
+  function makeCriminalCardClickable() {
+    var practices = document.getElementById('practices');
+    if (!practices) return;
+    var articles = practices.querySelectorAll('article');
+    articles.forEach(function (art) {
+      var h3 = art.querySelector('h3');
+      if (!h3) return;
+      var text = (h3.textContent || '').trim().toLowerCase();
+      if (text.indexOf('уголовные дела') === -1) return;
+      if (art.dataset.criminalLinkAdded === '1') return;
+      art.dataset.criminalLinkAdded = '1';
+      art.style.position = 'relative';
+      var a = document.createElement('a');
+      a.href = '/po-ugolovnym-delam/';
+      a.setAttribute('aria-label', 'Уголовные дела — подробнее');
+      a.style.position = 'absolute';
+      a.style.inset = '0';
+      a.style.zIndex = '2';
+      a.style.borderRadius = '1rem';
+      art.appendChild(a);
+    });
+  }
+  function addCriminalFooterLink() {
+    var nav = document.querySelector('footer nav[aria-label="Навигация в подвале"] ul');
+    if (!nav) return;
+    if (nav.querySelector('a[href="/po-ugolovnym-delam/"]')) return;
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = '/po-ugolovnym-delam/';
+    a.className = 'text-sm text-cream-300 transition hover:text-gold-300';
+    a.textContent = 'Уголовные дела';
+    li.appendChild(a);
+    nav.appendChild(li);
+  }
+  function run() {
+    makeCriminalCardClickable();
+    addCriminalFooterLink();
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(run, 700); });
+  } else {
+    setTimeout(run, 700);
+  }
+  window.addEventListener('load', function () { setTimeout(run, 700); });
+  setInterval(run, 2000);
+})();
