@@ -94,71 +94,52 @@
       'right:0',
       'bottom:0',
       'z-index:10000',
-      'padding:14px 16px calc(14px + env(safe-area-inset-bottom))',
-      'background:rgba(6,16,36,0.97)',
-      'border-top:1px solid rgba(201,164,92,0.55)',
-      'box-shadow:0 -12px 30px rgba(0,0,0,0.45)',
-      'backdrop-filter:blur(8px)',
-      '-webkit-backdrop-filter:blur(8px)',
-      'color:#f3ecdc',
-      'font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif',
-      'font-size:14px',
-      'line-height:1.45'
+      'background:#ffffff',
+      'color:#111111',
+      'border-top:1px solid #e5e7eb',
+      'box-shadow:0 -10px 30px rgba(0,0,0,0.18)',
+      'font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif'
     ].join(';');
 
     var inner = document.createElement('div');
-    inner.style.cssText = 'max-width:1120px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;';
+    inner.style.cssText = [
+      'max-width:680px',
+      'margin:0 auto',
+      'padding:22px 20px calc(22px + env(safe-area-inset-bottom))',
+      'font-size:17px',
+      'line-height:1.55',
+      'color:#111111'
+    ].join(';');
 
     var text = document.createElement('div');
-    text.style.cssText = 'flex:1 1 320px;min-width:240px;';
+    text.style.cssText = 'margin:0 0 18px 0;';
     text.innerHTML =
-      '<div style="font-weight:700;color:#e2c07a;margin-bottom:4px;">Мы используем файлы cookie</div>' +
-      '<div>Сайт использует файлы cookie сервиса Яндекс.Метрика для анализа посещаемости и улучшения работы. ' +
-      'Нажимая «Принять», вы даёте согласие на обработку файлов cookie. ' +
-      'Подробнее — в <a href="/privacy/" target="_blank" rel="noopener" style="color:#e2c07a;text-decoration:underline;">Политике конфиденциальности</a>.</div>';
-
-    var btns = document.createElement('div');
-    btns.style.cssText = 'display:flex;gap:10px;flex-wrap:wrap;flex:0 0 auto;';
-
-    var decline = document.createElement('button');
-    decline.type = 'button';
-    decline.id = 'cookie-decline';
-    decline.textContent = 'Отклонить';
-    decline.style.cssText = [
-      'min-height:42px',
-      'padding:10px 16px',
-      'border-radius:10px',
-      'border:1px solid rgba(243,236,220,0.3)',
-      'background:transparent',
-      'color:#f3ecdc',
-      'font-weight:600',
-      'font-size:14px',
-      'cursor:pointer'
-    ].join(';');
+      'На сайте используются файлы cookies, осуществляется обработка сведений посредством метрических программ. ' +
+      'Продолжая использование сайта и нажимая кнопку «Принять», вы даете свое ' +
+      '<a href="/privacy/#soglasie" target="_blank" rel="noopener" style="color:#186ade;text-decoration:none;">согласие</a> ' +
+      'на обработку персональных данных в файлах cookies и посредством метрических программ. ' +
+      'Подробности об обработке ваших данных — ' +
+      '<a href="/privacy/" target="_blank" rel="noopener" style="color:#186ade;text-decoration:none;">в политике обработки персональных данных</a>.';
 
     var accept = document.createElement('button');
     accept.type = 'button';
     accept.id = 'cookie-accept';
     accept.textContent = 'Принять';
     accept.style.cssText = [
-      'min-height:42px',
-      'padding:10px 18px',
-      'border-radius:10px',
-      'border:1px solid #c9a45c',
-      'background:#c9a45c',
-      'color:#061024',
-      'font-weight:700',
-      'font-size:14px',
-      'cursor:pointer'
+      'display:block',
+      'width:100%',
+      'min-height:52px',
+      'padding:14px 18px',
+      'border:0',
+      'border-radius:4px',
+      'background:#186ade',
+      'color:#ffffff',
+      'font-weight:600',
+      'font-size:18px',
+      'line-height:1.2',
+      'cursor:pointer',
+      'text-align:center'
     ].join(';');
-
-    decline.addEventListener('click', function () {
-      setStored('declined');
-      removeBanner();
-      if (window.__ymLoaded) {
-        location.reload();
-      }
-    });
 
     accept.addEventListener('click', function () {
       setStored('accepted');
@@ -166,10 +147,8 @@
       loadMetrika();
     });
 
-    btns.appendChild(decline);
-    btns.appendChild(accept);
     inner.appendChild(text);
-    inner.appendChild(btns);
+    inner.appendChild(accept);
     wrap.appendChild(inner);
 
     document.body.appendChild(wrap);
@@ -193,7 +172,7 @@
     link.type = 'button';
     link.id = 'cookie-settings-link';
     link.textContent = 'Настройки cookie';
-    link.style.cssText = 'background:none;border:0;padding:0;margin:0;color:#f3ecdc;opacity:.75;font:inherit;text-decoration:underline;cursor:pointer;';
+    link.style.cssText = 'background:none;border:0;padding:0;margin:0;color:inherit;opacity:.75;font:inherit;text-decoration:underline;cursor:pointer;';
     link.addEventListener('click', function (e) {
       e.preventDefault();
       try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
@@ -216,7 +195,7 @@
     var stored = getStored();
     if (stored === 'accepted') {
       loadMetrika();
-    } else if (!stored) {
+    } else if (stored !== 'declined') {
       setTimeout(showBanner, 350);
     }
     setTimeout(addFooterSettingsLink, 500);
