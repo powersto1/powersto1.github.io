@@ -44,16 +44,19 @@
 
   function replaceCallText() {
     if (!isDesktop()) return;
-    // Кнопки без иконки с текстом «Позвонить» / «Позвонить сейчас»
     document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
       if (a.dataset.telFixed === '1') return;
       var text = (a.textContent || '').trim().toLowerCase();
       var hasSvg = !!a.querySelector('svg');
-      if ((text === 'позвонить' || text === 'позвонить сейчас') && !hasSvg) {
+      var isTarget = (text === 'позвонить' || text === 'позвонить сейчас' || text === '+7-995-587-00-00');
+
+      if (!isTarget) return;
+
+      if (!hasSvg) {
         a.dataset.telFixed = '1';
         a.textContent = PHONE;
-      } else if (text === 'позвонить сейчас' && hasSvg) {
-        // На главной/лендинге кнопка с иконкой: заменяем только текстовый узел
+      } else {
+        // Заменяем текстовый узел рядом с SVG, сохраняя иконку
         var replaced = false;
         a.childNodes.forEach(function (node) {
           if (!replaced && node.nodeType === 3 && node.textContent.trim()) {
@@ -61,9 +64,11 @@
             replaced = true;
           }
         });
+        if (!replaced) {
+          a.appendChild(document.createTextNode(' ' + PHONE));
+        }
         a.dataset.telFixed = '1';
       }
-      // Плавающая круглая кнопка без текста — оставляем иконку, но title/aria-label уже есть
     });
   }
 
@@ -84,6 +89,5 @@
   window.addEventListener('load', function () {
     setTimeout(replaceCallText, 400);
   });
-  // На случай гидратации React
   setInterval(replaceCallText, 1500);
 })();
