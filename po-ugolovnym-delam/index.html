@@ -55,6 +55,23 @@ a[aria-label*="Позвонить адвокату"]:hover {
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Attorney", "name": "Полянский Александр Сергеевич — адвокат по уголовным делам в Волгограде", "description": "Защита по уголовным делам в Волгограде: ст. 105, 111, 228, 264, 158, 159 УК РФ. Следствие, суд, апелляция. Консультация 24/7.", "url": "https://advocat34.ru/po-ugolovnym-delam/", "image": "https://advocat34.ru/images/lawyer-photo.jpg", "telephone": "+7-995-587-00-00", "email": "advocat34@list.ru", "address": {"@type": "PostalAddress", "addressLocality": "Волгоград", "streetAddress": "пр. Университетский, 64", "addressRegion": "Волгоградская область", "addressCountry": "RU"}, "areaServed": [{"@type": "City", "name": "Волгоград"}, {"@type": "AdministrativeArea", "name": "Волгоградская область"}], "openingHours": "Mo-Su 00:00-24:00"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Главная", "item": "https://advocat34.ru/"}, {"@type": "ListItem", "position": 2, "name": "Уголовные дела", "item": "https://advocat34.ru/po-ugolovnym-delam/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "С какого момента нужен адвокат по уголовному делу?", "acceptedAnswer": {"@type": "Answer", "text": "С момента фактического задержания или первого допроса. Чем раньше адвокат включится в дело, тем больше возможностей повлиять на ход следствия."}}, {"@type": "Question", "name": "Работаете ли вы по всей Волгоградской области?", "acceptedAnswer": {"@type": "Answer", "text": "Да, защита ведётся в Волгограде и районах области, возможен выезд в следственные изоляторы и отделы полиции."}}, {"@type": "Question", "name": "Сколько стоит консультация?", "acceptedAnswer": {"@type": "Answer", "text": "Первичная консультация по телефону — бесплатно. Стоимость защиты зависит от стадии и сложности дела, обсуждается индивидуально."}}]}</script>
+<style id="call-btn-green">
+.btn-call-green {
+  background-color: #16a34a !important;
+  color: #ffffff !important;
+  border: 1px solid #16a34a !important;
+  box-shadow: 0 10px 24px rgba(22,163,74,0.35) !important;
+  transition: background-color .2s ease, transform .15s ease !important;
+}
+.btn-call-green:hover {
+  background-color: #15803d !important;
+  color: #ffffff !important;
+}
+.btn-call-green svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+}
+</style>
 </head>
 <body class="flex min-h-screen flex-col bg-navy-950 text-cream-100">
 <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-navy-950/85 backdrop-blur-md">
@@ -81,7 +98,7 @@ a[aria-label*="Позвонить адвокату"]:hover {
       <a href="#contacts" class="text-sm text-cream-200 transition-colors hover:text-gold-400">Контакты</a>
     </nav>
     <div class="hidden items-center gap-4 lg:flex">
-      <a href="tel:+79955870000" class="hidden items-center gap-2 whitespace-nowrap text-sm font-semibold text-gold-300 transition-colors hover:text-gold-400 xl:flex">
+      <a style="background-color:#16a34a;color:#ffffff;border-color:#16a34a;" href="tel:+79955870000" class="btn-call-green hidden items-center gap-2 whitespace-nowrap text-sm font-semibold text-gold-300 transition-colors hover:text-gold-400 xl:flex">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true">
           <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
         </svg>
@@ -129,7 +146,7 @@ a[aria-label*="Позвонить адвокату"]:hover {
           <a href="#contacts" class="inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-7 py-4 text-base font-bold text-navy-950 shadow-lg shadow-gold-600/20 transition hover:bg-gold-400">
             Получить консультацию онлайн
           </a>
-          <a href="tel:+79955870000" class="inline-flex items-center justify-center gap-2 rounded-xl bg-[#16a34a] px-7 py-4 text-base font-bold text-white shadow-lg shadow-green-900/30 transition hover:bg-[#15803d]">
+          <a style="background-color:#16a34a;color:#ffffff;border-color:#16a34a;" href="tel:+79955870000" class="btn-call-green inline-flex items-center justify-center gap-2 rounded-xl  px-7 py-4 text-base font-bold text-white shadow-lg  transition ">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
             </svg>
@@ -362,7 +379,7 @@ a[aria-label*="Позвонить адвокату"]:hover {
         <h2 class="mt-4 font-display text-3xl font-bold sm:text-4xl lg:text-5xl">Срочная консультация адвоката</h2>
         <p class="mt-5 max-w-lg leading-relaxed text-cream-200">Опишите ситуацию или позвоните прямо сейчас — линия работает круглосуточно. Первичный разбор ситуации по телефону бесплатен: скажу, что делать немедленно, и какая нужна защита.</p>
         <div class="mt-8 space-y-5">
-          <a href="tel:+79955870000" class="flex items-center gap-4 font-display text-2xl font-bold text-gold-300 transition hover:text-gold-400 sm:text-3xl">
+          <a style="background-color:#16a34a;color:#ffffff;border-color:#16a34a;" href="tel:+79955870000" class="btn-call-green flex items-center gap-4 font-display text-2xl font-bold text-gold-300 transition hover:text-gold-400 sm:text-3xl">
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold-500/40 bg-navy-900/80 text-gold-400">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
@@ -456,7 +473,7 @@ a[aria-label*="Позвонить адвокату"]:hover {
       </nav>
       <div>
         <p class="text-sm font-semibold uppercase tracking-[0.2em] text-gold-400">Контакты</p>
-        <a href="tel:+79955870000" class="mt-4 inline-flex items-center gap-2 font-semibold text-gold-300 transition hover:text-gold-400">
+        <a style="background-color:#16a34a;color:#ffffff;border-color:#16a34a;" href="tel:+79955870000" class="btn-call-green mt-4 inline-flex items-center gap-2 font-semibold text-gold-300 transition hover:text-gold-400">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
           </svg>
