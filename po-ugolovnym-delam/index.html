@@ -72,6 +72,45 @@ a[aria-label*="Позвонить адвокату"]:hover {
   stroke: #ffffff !important;
 }
 </style>
+
+<style id="uk-code-accordion">
+.uk-search-wrap{max-width:760px;margin:24px auto 18px;text-align:center;}
+.uk-search{width:100%;padding:14px 18px;border-radius:14px;border:1px solid rgba(201,164,92,.4);background:rgba(11,18,32,.85);color:#f3ecdc;font:inherit;font-size:16px;outline:none;}
+.uk-search:focus{border-color:#c9a45c;box-shadow:0 0 0 3px rgba(201,164,92,.2);}
+.uk-search-meta{margin-top:8px;font-size:13px;color:#b9b2a3;}
+.uk-acc{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+.uk-acc-det{border:1px solid rgba(201,164,92,.25);border-radius:16px;background:rgba(11,18,32,.72);overflow:hidden;}
+.uk-acc-det[open]{border-color:rgba(201,164,92,.55);background:rgba(11,18,32,.9);}
+.uk-acc-sum{list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.uk-acc-sum::-webkit-details-marker{display:none;}
+.uk-acc-title{font-weight:700;color:#f3ecdc;font-size:17px;line-height:1.35;}
+.uk-acc-meta{font-size:13px;color:#b9b2a3;white-space:nowrap;}
+.uk-acc-sum::after{content:"+";color:#e2c07a;font-size:22px;font-weight:700;margin-left:auto;}
+.uk-acc-det[open] .uk-acc-sum::after{content:"−";}
+.uk-list{list-style:none;margin:0;padding:0 12px 12px;}
+.uk-item{margin:4px 0;}
+.uk-link,.uk-consult-btn{
+  width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;
+  padding:10px 12px;border-radius:12px;border:1px solid transparent;
+  background:transparent;color:#f3ecdc;font:inherit;text-decoration:none;cursor:pointer;
+  transition:background .15s,border-color .15s;
+}
+.uk-link:hover,.uk-consult-btn:hover{background:rgba(201,164,92,.08);border-color:rgba(201,164,92,.35);}
+.uk-num{flex:0 0 74px;font-weight:700;color:#e2c07a;white-space:nowrap;}
+.uk-name{flex:1;color:#e8e1d2;font-size:14px;line-height:1.45;}
+.uk-more{flex:0 0 auto;font-size:12px;color:#c9a45c;white-space:nowrap;margin-top:2px;}
+.uk-more-consult{color:#b9b2a3;}
+.uk-no-results{display:none;max-width:760px;margin:18px auto 0;padding:14px 18px;border-radius:12px;border:1px solid rgba(201,164,92,.35);background:rgba(201,164,92,.08);color:#f3ecdc;text-align:center;}
+@media (max-width:600px){
+  .uk-acc-sum{padding:14px 14px;}
+  .uk-acc-title{font-size:15px;}
+  .uk-acc-meta{font-size:12px;white-space:normal;}
+  .uk-num{flex-basis:56px;font-size:14px;}
+  .uk-name{font-size:13px;}
+  .uk-more{display:none;}
+}
+</style>
+
 </head>
 <body class="flex min-h-screen flex-col bg-navy-950 text-cream-100">
 <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-navy-950/85 backdrop-blur-md">
@@ -199,90 +238,323 @@ a[aria-label*="Позвонить адвокату"]:hover {
   </div>
 </section>
 
+
 <section id="practices" class="scroll-mt-20 bg-navy-900/40 py-20 lg:py-24">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-2xl text-center">
       <p class="text-sm font-semibold uppercase tracking-[0.22em] text-gold-400">Статьи УК РФ</p>
-      <h2 class="mt-4 font-display text-3xl font-bold sm:text-4xl">Защита по конкретным составам</h2>
-      <p class="mt-4 text-cream-300">Выберите статью, чтобы узнать подробнее о защите. Если вашей статьи в списке нет — позвоните, подскажу, как действовать.</p>
+      <h2 class="mt-4 font-display text-3xl font-bold sm:text-4xl">Защита по уголовным делам по главам УК РФ</h2>
+      <p class="mt-4 text-cream-300">
+        Преступления против жизни и здоровья (ст. 105–125), против собственности (ст. 158–168),
+        в сфере экономики, общественной безопасности, наркотики (ст. 228, 228.1), ДТП (ст. 264) и другие составы.
+        Выберите главу и нужную статью — по ключевым составам открыты подробные страницы, а по остальным можно сразу запросить консультацию.
+      </p>
     </div>
-    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      
-      <a class="group rounded-2xl border border-white/10 bg-navy-950/70 p-6 transition hover:border-gold-500/50" href="/po-ugolovnym-delam/105/">
-        <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-gold-500/40 bg-navy-800 text-gold-400 transition group-hover:scale-105">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true">
-            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
-            <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
-            <path d="M7 21h10"></path><path d="M12 3v18"></path>
-            <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path>
-          </svg>
-        </span>
-        <h3 class="mt-5 font-display text-lg font-bold text-cream-100">Ст. 105 УК РФ — убийство</h3>
-        <p class="mt-3 text-sm leading-relaxed text-cream-300">Защита с первого допроса, участие в следственных действиях, суд и обжалование приговора.</p>
-      </a>
-      <a class="group rounded-2xl border border-white/10 bg-navy-950/70 p-6 transition hover:border-gold-500/50" href="/po-ugolovnym-delam/111/">
-        <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-gold-500/40 bg-navy-800 text-gold-400 transition group-hover:scale-105">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true">
-            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
-            <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
-            <path d="M7 21h10"></path><path d="M12 3v18"></path>
-            <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path>
-          </svg>
-        </span>
-        <h3 class="mt-5 font-display text-lg font-bold text-cream-100">Ст. 111 УК РФ — тяжкий вред здоровью</h3>
-        <p class="mt-3 text-sm leading-relaxed text-cream-300">Работа с экспертизами, оспаривание квалификации, защита обвиняемого и потерпевшего.</p>
-      </a>
-      <a class="group rounded-2xl border border-white/10 bg-navy-950/70 p-6 transition hover:border-gold-500/50" href="/po-ugolovnym-delam/228/">
-        <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-gold-500/40 bg-navy-800 text-gold-400 transition group-hover:scale-105">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true">
-            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
-            <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
-            <path d="M7 21h10"></path><path d="M12 3v18"></path>
-            <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path>
-          </svg>
-        </span>
-        <h3 class="mt-5 font-display text-lg font-bold text-cream-100">Адвокат по наркотикам — ст. 228, 228.1 УК РФ</h3>
-        <p class="mt-3 text-sm leading-relaxed text-cream-300">Задержание, обыск, экспертиза, разграничение 228 и 228.1, суд.</p>
-      </a>
-      <a class="group rounded-2xl border border-white/10 bg-navy-950/70 p-6 transition hover:border-gold-500/50" href="/po-ugolovnym-delam/264/">
-        <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-gold-500/40 bg-navy-800 text-gold-400 transition group-hover:scale-105">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true">
-            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
-            <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
-            <path d="M7 21h10"></path><path d="M12 3v18"></path>
-            <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path>
-          </svg>
-        </span>
-        <h3 class="mt-5 font-display text-lg font-bold text-cream-100">Ст. 264 УК РФ — ДТП</h3>
-        <p class="mt-3 text-sm leading-relaxed text-cream-300">Автотехническая экспертиза, защита на следствии и в суде, возмещение вреда.</p>
-      </a>
-      <a class="group rounded-2xl border border-white/10 bg-navy-950/70 p-6 transition hover:border-gold-500/50" href="/po-ugolovnym-delam/158/">
-        <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-gold-500/40 bg-navy-800 text-gold-400 transition group-hover:scale-105">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true">
-            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
-            <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
-            <path d="M7 21h10"></path><path d="M12 3v18"></path>
-            <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path>
-          </svg>
-        </span>
-        <h3 class="mt-5 font-display text-lg font-bold text-cream-100">Ст. 158 УК РФ — кража</h3>
-        <p class="mt-3 text-sm leading-relaxed text-cream-300">Проверка доказательств, квалификации и ущерба, защита на всех стадиях.</p>
-      </a>
-      <a class="group rounded-2xl border border-white/10 bg-navy-950/70 p-6 transition hover:border-gold-500/50" href="/po-ugolovnym-delam/159/">
-        <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-gold-500/40 bg-navy-800 text-gold-400 transition group-hover:scale-105">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6" aria-hidden="true">
-            <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
-            <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path>
-            <path d="M7 21h10"></path><path d="M12 3v18"></path>
-            <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path>
-          </svg>
-        </span>
-        <h3 class="mt-5 font-display text-lg font-bold text-cream-100">Ст. 159 УК РФ — мошенничество</h3>
-        <p class="mt-3 text-sm leading-relaxed text-cream-300">Анализ сделок и платежей, оспаривание квалификации, защита в суде.</p>
-      </a>
+
+    <div class="uk-search-wrap">
+      <input id="uk-search" type="search" class="uk-search" placeholder="Поиск по номеру или названию статьи (например: 105, наркотики, ДТП, кража)…" aria-label="Поиск по статьям УК РФ"/>
+      <div class="uk-search-meta">Всего в списке: 180 действующих статей УК РФ</div>
     </div>
+
+    <div class="uk-acc" id="uk-acc">
+
+    <details class="uk-acc-det" open>
+      <summary class="uk-acc-sum">
+        <span class="uk-acc-title">Преступления против жизни и здоровья</span>
+        <span class="uk-acc-meta">Глава 16 УК РФ · ст. 105–125 · 25 ст.</span>
+      </summary>
+      <ul class="uk-list">
+<li class="uk-item"><a class="uk-link" href="/po-ugolovnym-delam/105/"><span class="uk-num">105</span><span class="uk-name">Убийство</span><span class="uk-more">Подробнее →</span></a></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 106 УК РФ — Убийство матерью новорождённого ребёнка"><span class="uk-num">106</span><span class="uk-name">Убийство матерью новорождённого ребёнка</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 107 УК РФ — Убийство, совершённое в состоянии аффекта"><span class="uk-num">107</span><span class="uk-name">Убийство, совершённое в состоянии аффекта</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 108 УК РФ — Убийство, совершённое при превышении пределов необходимой обороны либо при превышении мер, необходимых для задержания лица, совершившего преступление"><span class="uk-num">108</span><span class="uk-name">Убийство, совершённое при превышении пределов необходимой обороны либо при превышении мер, необходимых для задержания лица, совершившего преступление</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 109 УК РФ — Причинение смерти по неосторожности"><span class="uk-num">109</span><span class="uk-name">Причинение смерти по неосторожности</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 110 УК РФ — Доведение до самоубийства"><span class="uk-num">110</span><span class="uk-name">Доведение до самоубийства</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 110.1 УК РФ — Склонение к совершению самоубийства или содействие совершению самоубийства"><span class="uk-num">110.1</span><span class="uk-name">Склонение к совершению самоубийства или содействие совершению самоубийства</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 110.2 УК РФ — Организация деятельности, направленной на побуждение к совершению самоубийства"><span class="uk-num">110.2</span><span class="uk-name">Организация деятельности, направленной на побуждение к совершению самоубийства</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><a class="uk-link" href="/po-ugolovnym-delam/111/"><span class="uk-num">111</span><span class="uk-name">Умышленное причинение тяжкого вреда здоровью</span><span class="uk-more">Подробнее →</span></a></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 112 УК РФ — Умышленное причинение средней тяжести вреда здоровью"><span class="uk-num">112</span><span class="uk-name">Умышленное причинение средней тяжести вреда здоровью</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 113 УК РФ — Причинение тяжкого или средней тяжести вреда здоровью в состоянии аффекта"><span class="uk-num">113</span><span class="uk-name">Причинение тяжкого или средней тяжести вреда здоровью в состоянии аффекта</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 114 УК РФ — Причинение тяжкого или средней тяжести вреда здоровью при превышении пределов необходимой обороны либо при превышении мер, необходимых для задержания лица, совершившего преступление"><span class="uk-num">114</span><span class="uk-name">Причинение тяжкого или средней тяжести вреда здоровью при превышении пределов необходимой обороны либо при превышении мер, необходимых для задержания лица, совершившего преступление</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 115 УК РФ — Умышленное причинение лёгкого вреда здоровью"><span class="uk-num">115</span><span class="uk-name">Умышленное причинение лёгкого вреда здоровью</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 116 УК РФ — Побои"><span class="uk-num">116</span><span class="uk-name">Побои</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 116.1 УК РФ — Нанесение побоев лицом, подвергнутым административному наказанию или имеющим судимость"><span class="uk-num">116.1</span><span class="uk-name">Нанесение побоев лицом, подвергнутым административному наказанию или имеющим судимость</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 117 УК РФ — Истязание"><span class="uk-num">117</span><span class="uk-name">Истязание</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 118 УК РФ — Причинение тяжкого вреда здоровью по неосторожности"><span class="uk-num">118</span><span class="uk-name">Причинение тяжкого вреда здоровью по неосторожности</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 119 УК РФ — Угроза убийством или причинением тяжкого вреда здоровью"><span class="uk-num">119</span><span class="uk-name">Угроза убийством или причинением тяжкого вреда здоровью</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 120 УК РФ — Принуждение к изъятию органов или тканей человека для трансплантации"><span class="uk-num">120</span><span class="uk-name">Принуждение к изъятию органов или тканей человека для трансплантации</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 121 УК РФ — Заражение венерической болезнью"><span class="uk-num">121</span><span class="uk-name">Заражение венерической болезнью</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 122 УК РФ — Заражение ВИЧ-инфекцией"><span class="uk-num">122</span><span class="uk-name">Заражение ВИЧ-инфекцией</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 123 УК РФ — Незаконное проведение искусственного прерывания беременности"><span class="uk-num">123</span><span class="uk-name">Незаконное проведение искусственного прерывания беременности</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 124 УК РФ — Неоказание помощи больному"><span class="uk-num">124</span><span class="uk-name">Неоказание помощи больному</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 124.1 УК РФ — Воспрепятствование оказанию медицинской помощи"><span class="uk-num">124.1</span><span class="uk-name">Воспрепятствование оказанию медицинской помощи</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 125 УК РФ — Оставление в опасности"><span class="uk-num">125</span><span class="uk-name">Оставление в опасности</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+      </ul>
+    </details>
+
+    <details class="uk-acc-det">
+      <summary class="uk-acc-sum">
+        <span class="uk-acc-title">Преступления против свободы, чести и достоинства личности</span>
+        <span class="uk-acc-meta">Глава 17 УК РФ · ст. 126–128.1 · 6 ст.</span>
+      </summary>
+      <ul class="uk-list">
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 126 УК РФ — Похищение человека"><span class="uk-num">126</span><span class="uk-name">Похищение человека</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 127 УК РФ — Незаконное лишение свободы"><span class="uk-num">127</span><span class="uk-name">Незаконное лишение свободы</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 127.1 УК РФ — Торговля людьми"><span class="uk-num">127.1</span><span class="uk-name">Торговля людьми</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 127.2 УК РФ — Использование рабского труда"><span class="uk-num">127.2</span><span class="uk-name">Использование рабского труда</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 128 УК РФ — Незаконная госпитализация в медицинскую организацию, оказывающую психиатрическую помощь в стационарных условиях"><span class="uk-num">128</span><span class="uk-name">Незаконная госпитализация в медицинскую организацию, оказывающую психиатрическую помощь в стационарных условиях</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 128.1 УК РФ — Клевета"><span class="uk-num">128.1</span><span class="uk-name">Клевета</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+      </ul>
+    </details>
+
+    <details class="uk-acc-det">
+      <summary class="uk-acc-sum">
+        <span class="uk-acc-title">Преступления против половой неприкосновенности и половой свободы личности</span>
+        <span class="uk-acc-meta">Глава 18 УК РФ · ст. 131–135 · 5 ст.</span>
+      </summary>
+      <ul class="uk-list">
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 131 УК РФ — Изнасилование"><span class="uk-num">131</span><span class="uk-name">Изнасилование</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 132 УК РФ — Насильственные действия сексуального характера"><span class="uk-num">132</span><span class="uk-name">Насильственные действия сексуального характера</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 133 УК РФ — Понуждение к действиям сексуального характера"><span class="uk-num">133</span><span class="uk-name">Понуждение к действиям сексуального характера</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 134 УК РФ — Половое сношение и иные действия сексуального характера с лицом, не достигшим шестнадцатилетнего возраста"><span class="uk-num">134</span><span class="uk-name">Половое сношение и иные действия сексуального характера с лицом, не достигшим шестнадцатилетнего возраста</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 135 УК РФ — Развратные действия"><span class="uk-num">135</span><span class="uk-name">Развратные действия</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+      </ul>
+    </details>
+
+    <details class="uk-acc-det">
+      <summary class="uk-acc-sum">
+        <span class="uk-acc-title">Преступления против семьи и несовершеннолетних</span>
+        <span class="uk-acc-meta">Глава 20 УК РФ · ст. 150–157 · 9 ст.</span>
+      </summary>
+      <ul class="uk-list">
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 150 УК РФ — Вовлечение несовершеннолетнего в совершение преступления"><span class="uk-num">150</span><span class="uk-name">Вовлечение несовершеннолетнего в совершение преступления</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 151 УК РФ — Вовлечение несовершеннолетнего в совершение антиобщественных действий"><span class="uk-num">151</span><span class="uk-name">Вовлечение несовершеннолетнего в совершение антиобщественных действий</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 151.1 УК РФ — Розничная продажа несовершеннолетним алкогольной продукции"><span class="uk-num">151.1</span><span class="uk-name">Розничная продажа несовершеннолетним алкогольной продукции</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 151.2 УК РФ — Вовлечение несовершеннолетнего в совершение действий, представляющих опасность для жизни несовершеннолетнего"><span class="uk-num">151.2</span><span class="uk-name">Вовлечение несовершеннолетнего в совершение действий, представляющих опасность для жизни несовершеннолетнего</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 153 УК РФ — Подмена ребёнка"><span class="uk-num">153</span><span class="uk-name">Подмена ребёнка</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 154 УК РФ — Незаконное усыновление (удочерение)"><span class="uk-num">154</span><span class="uk-name">Незаконное усыновление (удочерение)</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 155 УК РФ — Разглашение тайны усыновления (удочерения)"><span class="uk-num">155</span><span class="uk-name">Разглашение тайны усыновления (удочерения)</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 156 УК РФ — Неисполнение обязанностей по воспитанию несовершеннолетнего"><span class="uk-num">156</span><span class="uk-name">Неисполнение обязанностей по воспитанию несовершеннолетнего</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 157 УК РФ — Неуплата средств на содержание детей или нетрудоспособных родителей"><span class="uk-num">157</span><span class="uk-name">Неуплата средств на содержание детей или нетрудоспособных родителей</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+      </ul>
+    </details>
+
+    <details class="uk-acc-det">
+      <summary class="uk-acc-sum">
+        <span class="uk-acc-title">Преступления против собственности</span>
+        <span class="uk-acc-meta">Глава 21 УК РФ · ст. 158–168 · 17 ст.</span>
+      </summary>
+      <ul class="uk-list">
+<li class="uk-item"><a class="uk-link" href="/po-ugolovnym-delam/158/"><span class="uk-num">158</span><span class="uk-name">Кража</span><span class="uk-more">Подробнее →</span></a></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 158.1 УК РФ — Мелкое хищение, совершённое лицом, подвергнутым административному наказанию"><span class="uk-num">158.1</span><span class="uk-name">Мелкое хищение, совершённое лицом, подвергнутым административному наказанию</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><a class="uk-link" href="/po-ugolovnym-delam/159/"><span class="uk-num">159</span><span class="uk-name">Мошенничество</span><span class="uk-more">Подробнее →</span></a></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 159.1 УК РФ — Мошенничество в сфере кредитования"><span class="uk-num">159.1</span><span class="uk-name">Мошенничество в сфере кредитования</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 159.2 УК РФ — Мошенничество при получении выплат"><span class="uk-num">159.2</span><span class="uk-name">Мошенничество при получении выплат</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 159.3 УК РФ — Мошенничество с использованием электронных средств платежа"><span class="uk-num">159.3</span><span class="uk-name">Мошенничество с использованием электронных средств платежа</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 159.5 УК РФ — Мошенничество в сфере страхования"><span class="uk-num">159.5</span><span class="uk-name">Мошенничество в сфере страхования</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 159.6 УК РФ — Мошенничество в сфере компьютерной информации"><span class="uk-num">159.6</span><span class="uk-name">Мошенничество в сфере компьютерной информации</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 160 УК РФ — Присвоение или растрата"><span class="uk-num">160</span><span class="uk-name">Присвоение или растрата</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 161 УК РФ — Грабёж"><span class="uk-num">161</span><span class="uk-name">Грабёж</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 162 УК РФ — Разбой"><span class="uk-num">162</span><span class="uk-name">Разбой</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 163 УК РФ — Вымогательство"><span class="uk-num">163</span><span class="uk-name">Вымогательство</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 164 УК РФ — Хищение предметов, имеющих особую ценность"><span class="uk-num">164</span><span class="uk-name">Хищение предметов, имеющих особую ценность</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 165 УК РФ — Причинение имущественного ущерба путём обмана или злоупотребления доверием"><span class="uk-num">165</span><span class="uk-name">Причинение имущественного ущерба путём обмана или злоупотребления доверием</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 166 УК РФ — Неправомерное завладение автомобилем или иным транспортным средством без цели хищения"><span class="uk-num">166</span><span class="uk-name">Неправомерное завладение автомобилем или иным транспортным средством без цели хищения</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 167 УК РФ — Умышленные уничтожение или повреждение имущества"><span class="uk-num">167</span><span class="uk-name">Умышленные уничтожение или повреждение имущества</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 168 УК РФ — Уничтожение или повреждение имущества по неосторожности"><span class="uk-num">168</span><span class="uk-name">Уничтожение или повреждение имущества по неосторожности</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+      </ul>
+    </details>
+
+    <details class="uk-acc-det">
+      <summary class="uk-acc-sum">
+        <span class="uk-acc-title">Преступления в сфере экономической деятельности</span>
+        <span class="uk-acc-meta">Глава 22 УК РФ · ст. 169–200.7 · 19 ст.</span>
+      </summary>
+      <ul class="uk-list">
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 169 УК РФ — Воспрепятствование законной предпринимательской или иной деятельности"><span class="uk-num">169</span><span class="uk-name">Воспрепятствование законной предпринимательской или иной деятельности</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 170 УК РФ — Регистрация незаконных сделок с недвижимым имуществом"><span class="uk-num">170</span><span class="uk-name">Регистрация незаконных сделок с недвижимым имуществом</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 171 УК РФ — Незаконное предпринимательство"><span class="uk-num">171</span><span class="uk-name">Незаконное предпринимательство</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 171.1 УК РФ — Производство, приобретение, хранение, перевозка или сбыт товаров и продукции без маркировки"><span class="uk-num">171.1</span><span class="uk-name">Производство, приобретение, хранение, перевозка или сбыт товаров и продукции без маркировки</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 172 УК РФ — Незаконная банковская деятельность"><span class="uk-num">172</span><span class="uk-name">Незаконная банковская деятельность</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 173.1 УК РФ — Незаконное образование (создание, реорганизация) юридического лица"><span class="uk-num">173.1</span><span class="uk-name">Незаконное образование (создание, реорганизация) юридического лица</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 173.2 УК РФ — Незаконное использование документов для образования (создания, реорганизации) юридического лица"><span class="uk-num">173.2</span><span class="uk-name">Незаконное использование документов для образования (создания, реорганизации) юридического лица</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 174 УК РФ — Легализация (отмывание) денежных средств или иного имущества, приобретённых другими лицами преступным путём"><span class="uk-num">174</span><span class="uk-name">Легализация (отмывание) денежных средств или иного имущества, приобретённых другими лицами преступным путём</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 174.1 УК РФ — Легализация (отмывание) денежных средств или иного имущества, приобретённых лицом в результате совершения им преступления"><span class="uk-num">174.1</span><span class="uk-name">Легализация (отмывание) денежных средств или иного имущества, приобретённых лицом в результате совершения им преступления</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 175 УК РФ — Приобретение или сбыт имущества, заведомо добытого преступным путём"><span class="uk-num">175</span><span class="uk-name">Приобретение или сбыт имущества, заведомо добытого преступным путём</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 176 УК РФ — Незаконное получение кредита"><span class="uk-num">176</span><span class="uk-name">Незаконное получение кредита</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 177 УК РФ — Злостное уклонение от погашения кредиторской задолженности"><span class="uk-num">177</span><span class="uk-name">Злостное уклонение от погашения кредиторской задолженности</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 195 УК РФ — Неправомерные действия при банкротстве"><span class="uk-num">195</span><span class="uk-name">Неправомерные действия при банкротстве</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 196 УК РФ — Преднамеренное банкротство"><span class="uk-num">196</span><span class="uk-name">Преднамеренное банкротство</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 197 УК РФ — Фиктивное банкротство"><span class="uk-num">197</span><span class="uk-name">Фиктивное банкротство</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 198 УК РФ — Уклонение физического лица от уплаты налогов, сборов и страховых взносов"><span class="uk-num">198</span><span class="uk-name">Уклонение физического лица от уплаты налогов, сборов и страховых взносов</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 199 УК РФ — Уклонение от уплаты налогов, сборов, подлежащих уплате организацией"><span class="uk-num">199</span><span class="uk-name">Уклонение от уплаты налогов, сборов, подлежащих уплате организацией</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 199.1 УК РФ — Неисполнение обязанностей налогового агента"><span class="uk-num">199.1</span><span class="uk-name">Неисполнение обязанностей налогового агента</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 199.2 УК РФ — Сокрытие денежных средств либо имущества организации или индивидуального предпринимателя"><span class="uk-num">199.2</span><span class="uk-name">Сокрытие денежных средств либо имущества организации или индивидуального предпринимателя</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+      </ul>
+    </details>
+
+    <details class="uk-acc-det">
+      <summary class="uk-acc-sum">
+        <span class="uk-acc-title">Преступления против общественной безопасности</span>
+        <span class="uk-acc-meta">Глава 24 УК РФ · ст. 205–227 · 17 ст.</span>
+      </summary>
+      <ul class="uk-list">
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 205 УК РФ — Террористический акт"><span class="uk-num">205</span><span class="uk-name">Террористический акт</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 205.1 УК РФ — Содействие террористической деятельности"><span class="uk-num">205.1</span><span class="uk-name">Содействие террористической деятельности</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 205.2 УК РФ — Публичные призывы к осуществлению террористической деятельности, публичное оправдание терроризма или пропаганда терроризма"><span class="uk-num">205.2</span><span class="uk-name">Публичные призывы к осуществлению террористической деятельности, публичное оправдание терроризма или пропаганда терроризма</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 206 УК РФ — Захват заложника"><span class="uk-num">206</span><span class="uk-name">Захват заложника</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 207 УК РФ — Заведомо ложное сообщение об акте терроризма"><span class="uk-num">207</span><span class="uk-name">Заведомо ложное сообщение об акте терроризма</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 208 УК РФ — Незаконное создание вооружённого формирования или участие в нём"><span class="uk-num">208</span><span class="uk-name">Незаконное создание вооружённого формирования или участие в нём</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 209 УК РФ — Бандитизм"><span class="uk-num">209</span><span class="uk-name">Бандитизм</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 210 УК РФ — Организация преступного сообщества (преступной организации) или участие в нём"><span class="uk-num">210</span><span class="uk-name">Организация преступного сообщества (преступной организации) или участие в нём</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 211 УК РФ — Угон судна воздушного или водного транспорта либо железнодорожного подвижного состава"><span class="uk-num">211</span><span class="uk-name">Угон судна воздушного или водного транспорта либо железнодорожного подвижного состава</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 212 УК РФ — Массовые беспорядки"><span class="uk-num">212</span><span class="uk-name">Массовые беспорядки</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 213 УК РФ — Хулиганство"><span class="uk-num">213</span><span class="uk-name">Хулиганство</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 214 УК РФ — Вандализм"><span class="uk-num">214</span><span class="uk-name">Вандализм</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 222 УК РФ — Незаконные приобретение, передача, сбыт, хранение, перевозка, пересылка или ношение оружия, основных частей огнестрельного оружия, боеприпасов"><span class="uk-num">222</span><span class="uk-name">Незаконные приобретение, передача, сбыт, хранение, перевозка, пересылка или ношение оружия, основных частей огнестрельного оружия, боеприпасов</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 222.1 УК РФ — Незаконные приобретение, передача, сбыт, хранение, перевозка, пересылка или ношение взрывчатых веществ или взрывных устройств"><span class="uk-num">222.1</span><span class="uk-name">Незаконные приобретение, передача, сбыт, хранение, перевозка, пересылка или ношение взрывчатых веществ или взрывных устройств</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 223 УК РФ — Незаконное изготовление оружия"><span class="uk-num">223</span><span class="uk-name">Незаконное изготовление оружия</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 226 УК РФ — Хищение либо вымогательство оружия, комплектующих деталей, боеприпасов, взрывчатых веществ и взрывных устройств"><span class="uk-num">226</span><span class="uk-name">Хищение либо вымогательство оружия, комплектующих деталей, боеприпасов, взрывчатых веществ и взрывных устройств</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 227 УК РФ — Пиратство"><span class="uk-num">227</span><span class="uk-name">Пиратство</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+      </ul>
+    </details>
+
+    <details class="uk-acc-det">
+      <summary class="uk-acc-sum">
+        <span class="uk-acc-title">Преступления против здоровья населения и общественной нравственности</span>
+        <span class="uk-acc-meta">Глава 25 УК РФ · ст. 228–245 · 25 ст.</span>
+      </summary>
+      <ul class="uk-list">
+<li class="uk-item"><a class="uk-link" href="/po-ugolovnym-delam/228/"><span class="uk-num">228</span><span class="uk-name">Незаконные приобретение, хранение, перевозка, изготовление, переработка наркотических средств, психотропных веществ или их аналогов</span><span class="uk-more">Подробнее →</span></a></li>
+<li class="uk-item"><a class="uk-link" href="/po-ugolovnym-delam/228/"><span class="uk-num">228.1</span><span class="uk-name">Незаконные производство, сбыт или пересылка наркотических средств, психотропных веществ или их аналогов</span><span class="uk-more">Подробнее →</span></a></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 228.2 УК РФ — Нарушение правил оборота наркотических средств или психотропных веществ"><span class="uk-num">228.2</span><span class="uk-name">Нарушение правил оборота наркотических средств или психотропных веществ</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 228.3 УК РФ — Незаконные приобретение, хранение или перевозка прекурсоров наркотических средств или психотропных веществ"><span class="uk-num">228.3</span><span class="uk-name">Незаконные приобретение, хранение или перевозка прекурсоров наркотических средств или психотропных веществ</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 228.4 УК РФ — Незаконные производство, сбыт или пересылка прекурсоров наркотических средств или психотропных веществ"><span class="uk-num">228.4</span><span class="uk-name">Незаконные производство, сбыт или пересылка прекурсоров наркотических средств или психотропных веществ</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 229 УК РФ — Хищение либо вымогательство наркотических средств или психотропных веществ"><span class="uk-num">229</span><span class="uk-name">Хищение либо вымогательство наркотических средств или психотропных веществ</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 229.1 УК РФ — Контрабанда наркотических средств, психотропных веществ, их прекурсоров или аналогов"><span class="uk-num">229.1</span><span class="uk-name">Контрабанда наркотических средств, психотропных веществ, их прекурсоров или аналогов</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 230 УК РФ — Склонение к потреблению наркотических средств, психотропных веществ или их аналогов"><span class="uk-num">230</span><span class="uk-name">Склонение к потреблению наркотических средств, психотропных веществ или их аналогов</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 231 УК РФ — Незаконное культивирование растений, содержащих наркотические средства или психотропные вещества либо их прекурсоры"><span class="uk-num">231</span><span class="uk-name">Незаконное культивирование растений, содержащих наркотические средства или психотропные вещества либо их прекурсоры</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 232 УК РФ — Организация либо содержание притонов или систематическое предоставление помещений для потребления наркотических средств"><span class="uk-num">232</span><span class="uk-name">Организация либо содержание притонов или систематическое предоставление помещений для потребления наркотических средств</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 233 УК РФ — Незаконная выдача либо подделка рецептов или иных документов, дающих право на получение наркотических средств"><span class="uk-num">233</span><span class="uk-name">Незаконная выдача либо подделка рецептов или иных документов, дающих право на получение наркотических средств</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 234 УК РФ — Незаконный оборот сильнодействующих или ядовитых веществ в целях сбыта"><span class="uk-num">234</span><span class="uk-name">Незаконный оборот сильнодействующих или ядовитых веществ в целях сбыта</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 235 УК РФ — Незаконное осуществление медицинской деятельности или фармацевтической деятельности"><span class="uk-num">235</span><span class="uk-name">Незаконное осуществление медицинской деятельности или фармацевтической деятельности</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 236 УК РФ — Нарушение санитарно-эпидемиологических правил"><span class="uk-num">236</span><span class="uk-name">Нарушение санитарно-эпидемиологических правил</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 237 УК РФ — Сокрытие информации об обстоятельствах, создающих опасность для жизни или здоровья людей"><span class="uk-num">237</span><span class="uk-name">Сокрытие информации об обстоятельствах, создающих опасность для жизни или здоровья людей</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 238 УК РФ — Производство, хранение, перевозка либо сбыт товаров и продукции, выполнение работ или оказание услуг, не отвечающих требованиям безопасности"><span class="uk-num">238</span><span class="uk-name">Производство, хранение, перевозка либо сбыт товаров и продукции, выполнение работ или оказание услуг, не отвечающих требованиям безопасности</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 239 УК РФ — Создание некоммерческой организации, посягающей на личность и права граждан"><span class="uk-num">239</span><span class="uk-name">Создание некоммерческой организации, посягающей на личность и права граждан</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 240 УК РФ — Вовлечение в занятие проституцией"><span class="uk-num">240</span><span class="uk-name">Вовлечение в занятие проституцией</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 241 УК РФ — Организация занятия проституцией"><span class="uk-num">241</span><span class="uk-name">Организация занятия проституцией</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 242 УК РФ — Незаконные изготовление и оборот порнографических материалов или предметов"><span class="uk-num">242</span><span class="uk-name">Незаконные изготовление и оборот порнографических материалов или предметов</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 242.1 УК РФ — Изготовление и оборот материалов или предметов с порнографическими изображениями несовершеннолетних"><span class="uk-num">242.1</span><span class="uk-name">Изготовление и оборот материалов или предметов с порнографическими изображениями несовершеннолетних</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 242.2 УК РФ — Использование несовершеннолетнего в целях изготовления порнографических материалов или предметов"><span class="uk-num">242.2</span><span class="uk-name">Использование несовершеннолетнего в целях изготовления порнографических материалов или предметов</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 243 УК РФ — Уничтожение или повреждение объектов культурного наследия"><span class="uk-num">243</span><span class="uk-name">Уничтожение или повреждение объектов культурного наследия</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 244 УК РФ — Надругательство над телами умерших и местами их захоронения"><span class="uk-num">244</span><span class="uk-name">Надругательство над телами умерших и местами их захоронения</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 245 УК РФ — Жестокое обращение с животными"><span class="uk-num">245</span><span class="uk-name">Жестокое обращение с животными</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+      </ul>
+    </details>
+
+    <details class="uk-acc-det">
+      <summary class="uk-acc-sum">
+        <span class="uk-acc-title">Преступления против безопасности движения и эксплуатации транспорта</span>
+        <span class="uk-acc-meta">Глава 27 УК РФ · ст. 263–271.1 · 13 ст.</span>
+      </summary>
+      <ul class="uk-list">
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 263 УК РФ — Нарушение правил безопасности движения и эксплуатации железнодорожного, воздушного, морского и внутреннего водного транспорта"><span class="uk-num">263</span><span class="uk-name">Нарушение правил безопасности движения и эксплуатации железнодорожного, воздушного, морского и внутреннего водного транспорта</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 263.1 УК РФ — Нарушение требований в области транспортной безопасности"><span class="uk-num">263.1</span><span class="uk-name">Нарушение требований в области транспортной безопасности</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><a class="uk-link" href="/po-ugolovnym-delam/264/"><span class="uk-num">264</span><span class="uk-name">Нарушение правил дорожного движения и эксплуатации транспортных средств</span><span class="uk-more">Подробнее →</span></a></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 264.1 УК РФ — Управление транспортным средством в состоянии опьянения лицом, подвергнутым административному наказанию или имеющим судимость"><span class="uk-num">264.1</span><span class="uk-name">Управление транспортным средством в состоянии опьянения лицом, подвергнутым административному наказанию или имеющим судимость</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 264.2 УК РФ — Нарушение правил дорожного движения лицом, подвергнутым административному наказанию и лишённым права управления транспортными средствами"><span class="uk-num">264.2</span><span class="uk-name">Нарушение правил дорожного движения лицом, подвергнутым административному наказанию и лишённым права управления транспортными средствами</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 264.3 УК РФ — Управление транспортным средством лицом, лишённым права управления и подвергнутым административному наказанию или имеющим судимость"><span class="uk-num">264.3</span><span class="uk-name">Управление транспортным средством лицом, лишённым права управления и подвергнутым административному наказанию или имеющим судимость</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 266 УК РФ — Недоброкачественный ремонт транспортных средств и выпуск их в эксплуатацию с техническими неисправностями"><span class="uk-num">266</span><span class="uk-name">Недоброкачественный ремонт транспортных средств и выпуск их в эксплуатацию с техническими неисправностями</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 267 УК РФ — Приведение в негодность транспортных средств или путей сообщения"><span class="uk-num">267</span><span class="uk-name">Приведение в негодность транспортных средств или путей сообщения</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 267.1 УК РФ — Действия, угрожающие безопасной эксплуатации транспортных средств"><span class="uk-num">267.1</span><span class="uk-name">Действия, угрожающие безопасной эксплуатации транспортных средств</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 268 УК РФ — Нарушение правил, обеспечивающих безопасную работу транспорта"><span class="uk-num">268</span><span class="uk-name">Нарушение правил, обеспечивающих безопасную работу транспорта</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 269 УК РФ — Нарушение правил безопасности при строительстве, эксплуатации или ремонте магистральных трубопроводов"><span class="uk-num">269</span><span class="uk-name">Нарушение правил безопасности при строительстве, эксплуатации или ремонте магистральных трубопроводов</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 271 УК РФ — Нарушение правил полётов или подготовки к ним"><span class="uk-num">271</span><span class="uk-name">Нарушение правил полётов или подготовки к ним</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 271.1 УК РФ — Нарушение правил использования воздушного пространства Российской Федерации"><span class="uk-num">271.1</span><span class="uk-name">Нарушение правил использования воздушного пространства Российской Федерации</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+      </ul>
+    </details>
+
+    <details class="uk-acc-det">
+      <summary class="uk-acc-sum">
+        <span class="uk-acc-title">Преступления в сфере компьютерной информации</span>
+        <span class="uk-acc-meta">Глава 28 УК РФ · ст. 272–274.2 · 5 ст.</span>
+      </summary>
+      <ul class="uk-list">
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 272 УК РФ — Неправомерный доступ к компьютерной информации"><span class="uk-num">272</span><span class="uk-name">Неправомерный доступ к компьютерной информации</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 273 УК РФ — Создание, использование и распространение вредоносных компьютерных программ"><span class="uk-num">273</span><span class="uk-name">Создание, использование и распространение вредоносных компьютерных программ</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 274 УК РФ — Нарушение правил эксплуатации средств хранения, обработки или передачи компьютерной информации"><span class="uk-num">274</span><span class="uk-name">Нарушение правил эксплуатации средств хранения, обработки или передачи компьютерной информации</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 274.1 УК РФ — Неправомерное воздействие на критическую информационную инфраструктуру Российской Федерации"><span class="uk-num">274.1</span><span class="uk-name">Неправомерное воздействие на критическую информационную инфраструктуру Российской Федерации</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 274.2 УК РФ — Нарушение правил централизованного управления техническими средствами противодействия угрозам устойчивости"><span class="uk-num">274.2</span><span class="uk-name">Нарушение правил централизованного управления техническими средствами противодействия угрозам устойчивости</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+      </ul>
+    </details>
+
+    <details class="uk-acc-det">
+      <summary class="uk-acc-sum">
+        <span class="uk-acc-title">Преступления против государственной власти и интересов службы</span>
+        <span class="uk-acc-meta">Глава 30 УК РФ · ст. 285–293 · 15 ст.</span>
+      </summary>
+      <ul class="uk-list">
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 285 УК РФ — Злоупотребление должностными полномочиями"><span class="uk-num">285</span><span class="uk-name">Злоупотребление должностными полномочиями</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 285.1 УК РФ — Нецелевое расходование бюджетных средств"><span class="uk-num">285.1</span><span class="uk-name">Нецелевое расходование бюджетных средств</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 285.2 УК РФ — Нецелевое расходование средств государственных внебюджетных фондов"><span class="uk-num">285.2</span><span class="uk-name">Нецелевое расходование средств государственных внебюджетных фондов</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 285.3 УК РФ — Внесение в единые государственные реестры заведомо недостоверных сведений"><span class="uk-num">285.3</span><span class="uk-name">Внесение в единые государственные реестры заведомо недостоверных сведений</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 285.4 УК РФ — Злоупотребление должностными полномочиями при выполнении государственного оборонного заказа"><span class="uk-num">285.4</span><span class="uk-name">Злоупотребление должностными полномочиями при выполнении государственного оборонного заказа</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 286 УК РФ — Превышение должностных полномочий"><span class="uk-num">286</span><span class="uk-name">Превышение должностных полномочий</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 286.1 УК РФ — Неисполнение сотрудником органа внутренних дел приказа"><span class="uk-num">286.1</span><span class="uk-name">Неисполнение сотрудником органа внутренних дел приказа</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 286.2 УК РФ — Отказ в предоставлении информации Федеральному Собранию или Счётной палате"><span class="uk-num">286.2</span><span class="uk-name">Отказ в предоставлении информации Федеральному Собранию или Счётной палате</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 286.3 УК РФ — Незаконное привлечение к трудовой деятельности государственного или муниципального служащего"><span class="uk-num">286.3</span><span class="uk-name">Незаконное привлечение к трудовой деятельности государственного или муниципального служащего</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 290 УК РФ — Получение взятки"><span class="uk-num">290</span><span class="uk-name">Получение взятки</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 291 УК РФ — Дача взятки"><span class="uk-num">291</span><span class="uk-name">Дача взятки</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 291.1 УК РФ — Посредничество во взяточничестве"><span class="uk-num">291.1</span><span class="uk-name">Посредничество во взяточничестве</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 291.2 УК РФ — Мелкое взяточничество"><span class="uk-num">291.2</span><span class="uk-name">Мелкое взяточничество</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 292 УК РФ — Служебный подлог"><span class="uk-num">292</span><span class="uk-name">Служебный подлог</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 293 УК РФ — Халатность"><span class="uk-num">293</span><span class="uk-name">Халатность</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+      </ul>
+    </details>
+
+    <details class="uk-acc-det">
+      <summary class="uk-acc-sum">
+        <span class="uk-acc-title">Преступления против правосудия</span>
+        <span class="uk-acc-meta">Глава 31 УК РФ · ст. 294–316 · 24 ст.</span>
+      </summary>
+      <ul class="uk-list">
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 294 УК РФ — Воспрепятствование осуществлению правосудия и производству предварительного расследования"><span class="uk-num">294</span><span class="uk-name">Воспрепятствование осуществлению правосудия и производству предварительного расследования</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 295 УК РФ — Посягательство на жизнь лица, осуществляющего правосудие или предварительное расследование"><span class="uk-num">295</span><span class="uk-name">Посягательство на жизнь лица, осуществляющего правосудие или предварительное расследование</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 296 УК РФ — Угроза или насильственные действия в связи с осуществлением правосудия или предварительного расследования"><span class="uk-num">296</span><span class="uk-name">Угроза или насильственные действия в связи с осуществлением правосудия или предварительного расследования</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 297 УК РФ — Неуважение к суду"><span class="uk-num">297</span><span class="uk-name">Неуважение к суду</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 298 УК РФ — Клевета в отношении судьи, присяжного заседателя, прокурора, следователя, лица, производящего дознание, судебного пристава"><span class="uk-num">298</span><span class="uk-name">Клевета в отношении судьи, присяжного заседателя, прокурора, следователя, лица, производящего дознание, судебного пристава</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 298.1 УК РФ — Клевета в отношении прокурора, следователя, лица, производящего дознание, судебного пристава"><span class="uk-num">298.1</span><span class="uk-name">Клевета в отношении прокурора, следователя, лица, производящего дознание, судебного пристава</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 299 УК РФ — Привлечение заведомо невиновного к уголовной ответственности или незаконное возбуждение уголовного дела"><span class="uk-num">299</span><span class="uk-name">Привлечение заведомо невиновного к уголовной ответственности или незаконное возбуждение уголовного дела</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 300 УК РФ — Незаконное освобождение от уголовной ответственности"><span class="uk-num">300</span><span class="uk-name">Незаконное освобождение от уголовной ответственности</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 301 УК РФ — Незаконные задержание, заключение под стражу или содержание под стражей"><span class="uk-num">301</span><span class="uk-name">Незаконные задержание, заключение под стражу или содержание под стражей</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 302 УК РФ — Принуждение к даче показаний"><span class="uk-num">302</span><span class="uk-name">Принуждение к даче показаний</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 303 УК РФ — Фальсификация доказательств и результатов оперативно-разыскной деятельности"><span class="uk-num">303</span><span class="uk-name">Фальсификация доказательств и результатов оперативно-разыскной деятельности</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 304 УК РФ — Провокация взятки, коммерческого подкупа либо подкупа в сфере закупок"><span class="uk-num">304</span><span class="uk-name">Провокация взятки, коммерческого подкупа либо подкупа в сфере закупок</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 305 УК РФ — Вынесение заведомо неправосудных приговора, решения или иного судебного акта"><span class="uk-num">305</span><span class="uk-name">Вынесение заведомо неправосудных приговора, решения или иного судебного акта</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 306 УК РФ — Заведомо ложный донос"><span class="uk-num">306</span><span class="uk-name">Заведомо ложный донос</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 307 УК РФ — Заведомо ложные показание, заключение эксперта, специалиста или неправильный перевод"><span class="uk-num">307</span><span class="uk-name">Заведомо ложные показание, заключение эксперта, специалиста или неправильный перевод</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 308 УК РФ — Отказ свидетеля или потерпевшего от дачи показаний"><span class="uk-num">308</span><span class="uk-name">Отказ свидетеля или потерпевшего от дачи показаний</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 309 УК РФ — Подкуп или принуждение к даче показаний или уклонению от дачи показаний либо к неправильному переводу"><span class="uk-num">309</span><span class="uk-name">Подкуп или принуждение к даче показаний или уклонению от дачи показаний либо к неправильному переводу</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 310 УК РФ — Разглашение данных предварительного расследования"><span class="uk-num">310</span><span class="uk-name">Разглашение данных предварительного расследования</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 311 УК РФ — Разглашение сведений о мерах безопасности, применённых в отношении должностного лица правоохранительного или контролирующего органа"><span class="uk-num">311</span><span class="uk-name">Разглашение сведений о мерах безопасности, применённых в отношении должностного лица правоохранительного или контролирующего органа</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 312 УК РФ — Незаконные действия в отношении имущества, подвергнутого описи или аресту либо подлежащего конфискации"><span class="uk-num">312</span><span class="uk-name">Незаконные действия в отношении имущества, подвергнутого описи или аресту либо подлежащего конфискации</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 313 УК РФ — Побег из места лишения свободы, из-под ареста или из-под стражи"><span class="uk-num">313</span><span class="uk-name">Побег из места лишения свободы, из-под ареста или из-под стражи</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 314 УК РФ — Уклонение от отбывания ограничения свободы, лишения свободы, а также от применения принудительных мер медицинского характера"><span class="uk-num">314</span><span class="uk-name">Уклонение от отбывания ограничения свободы, лишения свободы, а также от применения принудительных мер медицинского характера</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 315 УК РФ — Неисполнение приговора суда, решения суда или иного судебного акта"><span class="uk-num">315</span><span class="uk-name">Неисполнение приговора суда, решения суда или иного судебного акта</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+<li class="uk-item"><button type="button" class="uk-consult-btn" data-article="Ст. 316 УК РФ — Укрывательство преступлений"><span class="uk-num">316</span><span class="uk-name">Укрывательство преступлений</span><span class="uk-more uk-more-consult">Консультация →</span></button></li>
+      </ul>
+    </details>
+    </div>
+
+    <div id="uk-no-results" class="uk-no-results">По вашему запросу статья не найдена. Позвоните: <a href="tel:+79955870000">+7-995-587-00-00</a> — подскажу по вашей ситуации.</div>
+
+    <p class="mt-8 text-center text-sm text-cream-300">
+      Не нашли нужную статью или ситуация срочная? <a href="tel:+79955870000" class="text-gold-300 underline underline-offset-2">Позвоните круглосуточно</a> или <a href="#contacts" class="text-gold-300 underline underline-offset-2">оставьте заявку</a>.
+    </p>
   </div>
 </section>
+
 
 <section id="stages" class="scroll-mt-20 py-20 lg:py-24">
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -484,7 +756,7 @@ a[aria-label*="Позвонить адвокату"]:hover {
       </div>
     </div>
     <div class="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-cream-400 lg:flex-row lg:items-center lg:justify-between">
-      <p>© 2026 Полянский Александр Сергеевич. Все права защищены.</p>
+      <p>© 2027 Полянский Александр Сергеевич. Все права защищены.</p>
       <div class="flex flex-col gap-2 sm:flex-row sm:gap-6">
         <a class="transition hover:text-gold-300" href="/privacy/">Политика конфиденциальности</a>
         <a class="transition hover:text-gold-300" href="/privacy/#soglasie">Согласие на обработку персональных данных</a>
@@ -515,4 +787,50 @@ a[aria-label*="Позвонить адвокату"]:hover {
 <script src="/metrika-goals.js" defer></script>
 <script src="/formspree.js" defer></script>
 <script src="/tel-fix.js" defer></script>
+
+<script id="uk-accordion-js">
+(function(){
+  var search = document.getElementById('uk-search');
+  var detailsList = Array.prototype.slice.call(document.querySelectorAll('.uk-acc > details'));
+  var noRes = document.getElementById('uk-no-results');
+  if (search) {
+    search.addEventListener('input', function(){
+      var q = search.value.trim().toLowerCase();
+      var totalVisible = 0;
+      detailsList.forEach(function(det){
+        var items = det.querySelectorAll('.uk-item');
+        var visibleInDet = 0;
+        items.forEach(function(li){
+          var txt = (li.textContent || '').toLowerCase();
+          var match = !q || txt.indexOf(q) !== -1;
+          li.style.display = match ? '' : 'none';
+          if (match) visibleInDet++;
+        });
+        det.style.display = visibleInDet ? '' : 'none';
+        if (q && visibleInDet) det.open = true;
+        totalVisible += visibleInDet;
+      });
+      if (noRes) noRes.style.display = totalVisible ? 'none' : 'block';
+    });
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target && e.target.closest ? e.target.closest('.uk-consult-btn') : null;
+    if (!btn) return;
+    e.preventDefault();
+    var art = btn.getAttribute('data-article') || '';
+    var msg = document.getElementById('message');
+    if (msg) {
+      msg.value = 'Интересует консультация: ' + art;
+      msg.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    var contacts = document.getElementById('contacts');
+    if (contacts) contacts.scrollIntoView({behavior:'smooth', block:'start'});
+    setTimeout(function(){
+      var name = document.getElementById('name');
+      if (name && !name.value.trim()) name.focus();
+    }, 700);
+  });
+})();
+</script>
+
 </body></html>

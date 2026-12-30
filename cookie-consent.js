@@ -119,7 +119,7 @@
       '<a href="/privacy/#soglasie" target="_blank" rel="noopener" style="color:#186ade;text-decoration:none;">согласие</a> ' +
       'на обработку персональных данных в файлах cookies и посредством метрических программ. ' +
       'Подробности об обработке ваших данных — ' +
-      '<a href="/privacy/" target="_blank" rel="noopener" style="color:#186ade;text-decoration:none;">в политике обработки персональных данных</a>.';
+      '<a href="/privacy/" target="_blank" rel="noopener" style="color:#186ade;text-decoration:none;">в политике конфиденциальности и обработки персональных данных</a>.';
 
     var accept = document.createElement('button');
     accept.type = 'button';
