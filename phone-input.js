@@ -1,6 +1,6 @@
 (function () {
   var MAX_DIGITS = 10;
-  var PREFIX = '+7-';
+  var PREFIX = '+7 ';
 
   function formatDigits(digits) {
     if (!digits) return '';
@@ -20,7 +20,9 @@
   }
 
   function applyFormat(raw) {
-    return PREFIX + formatDigits(extractDigits(raw));
+    var digits = extractDigits(raw);
+    if (!digits) return PREFIX;
+    return PREFIX + formatDigits(digits);
   }
 
   function setNativeValue(el, val) {
@@ -37,6 +39,12 @@
     phone.setAttribute('inputmode', 'tel');
     phone.setAttribute('autocomplete', 'tel');
 
+    // Сразу приводим значение к формату
+    var initial = applyFormat(phone.value);
+    if (phone.value !== initial) {
+      setNativeValue(phone, initial);
+    }
+
     phone.addEventListener('input', function () {
       var formatted = applyFormat(phone.value);
       if (phone.value !== formatted) {
@@ -48,16 +56,17 @@
     phone.addEventListener('keydown', function (e) {
       var start = phone.selectionStart;
       var end = phone.selectionEnd;
+
       if (e.key === 'Backspace') {
-        if (start === end && start <= PREFIX.length) {
-          e.preventDefault();
-        } else if (start < PREFIX.length) {
-          e.preventDefault();
+        if (start === end) {
+          // курсор внутри или сразу после "+7 " (позиция 0..3) — не даём стирать префикс
+          if (start <= PREFIX.length) e.preventDefault();
+        } else {
+          // выделение задевает префикс — запрещаем удаление
+          if (start < PREFIX.length) e.preventDefault();
         }
       } else if (e.key === 'Delete') {
-        if (start <= PREFIX.length) {
-          e.preventDefault();
-        }
+        if (start < PREFIX.length) e.preventDefault();
       }
     });
 
@@ -80,6 +89,8 @@
     init();
   }
   window.addEventListener('load', function () { setTimeout(init, 300); });
+
+  // Страховка от гидратации React и позднего монтирования
   setInterval(function () {
     document.querySelectorAll('input[type="tel"]').forEach(function (phone) {
       if (phone.dataset.phoneSetup === '1') {

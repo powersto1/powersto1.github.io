@@ -151,7 +151,7 @@
         reachGoal('FORM_SUBMIT');
         try {
           setReactValue(els.name, '');
-          setReactValue(els.phone, '+7');
+          setReactValue(els.phone, '+7 ');
           if (els.message) setReactValue(els.message, '');
           if (els.consent) {
             els.consent.checked = false;
