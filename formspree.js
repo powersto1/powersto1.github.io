@@ -83,7 +83,8 @@
   function validate(els) {
     if (!els || !els.name || !els.phone) return 'Форма не найдена';
     if (els.name.value.trim().length < 2) return 'Укажите ваше имя';
-    if (els.phone.value.replace(/\D/g, '').length < 10) return 'Укажите корректный телефон';
+    var _pd = els.phone.value.replace(/\D/g, '');
+    if (_pd.length !== 11 || _pd.charAt(0) !== '7') return 'Укажите корректный телефон';
     if (!els.consent || !els.consent.checked) return 'Поставьте галочку согласия на обработку данных';
     return '';
   }
